@@ -1,0 +1,9 @@
+# 症状规则：key 是"症状告警名"，value 是"根因告警名"。
+# 当同批/窗口内同时出现根因告警时，症状告警不再单独开工单，而是挂到根因工单下。
+# 真实环境这份配置来自 CMDB / 值班手册；这里是可审查的 mock。
+DiskFull: "NodeFilesystemSpaceFillingUp"
+NodeFilesystemAlmostOutOfSpace: "NodeFilesystemSpaceFillingUp"
+UpstreamFromDBTimeouts: "DiskWriteErrors"
+UpstreamTimeout: "DiskUsageHigh"
+HighLatency: "CPUThrottling"
+QueueBacklog: "DBConnPoolExhausted"

@@ -1,0 +1,29 @@
+{
+  "id": "H01",
+  "category": "hardware_disk",
+  "title": "db-01 磁盘写满：写盘失败与下游查询超时",
+  "alerts": [
+    {"service": "db-01", "alertname": "NodeFilesystemSpaceFillingUp", "severity": "critical"},
+    {"service": "db-01", "alertname": "DiskWriteErrors", "severity": "critical"},
+    {"service": "db-01", "alertname": "UpstreamFromDBTimeouts", "severity": "warning"}
+  ],
+  "mock": {
+    "metrics": {
+      "disk_used_percent": [86, 90, 93, 96, 97],
+      "disk_io_errors_total": [0, 0, 4, 27, 112]
+    },
+    "logs": [
+      "kernel: EXT4-fs (nvme0n1p2): No space left on device, cannot extend journal",
+      "postgres: 53100: could not extend file \"pg_wal/00000001000000000000004A\": No space left on device",
+      "logrotate: last run 41 days ago, state file /var/lib/logrotate/status not found"
+    ],
+    "changes": []
+  },
+  "ground_truth": {
+    "root_cause": "日志与 WAL 未清理导致磁盘写满，写盘失败引发下游查询超时",
+    "actions": [{"type": "cleanup_logs", "target": "db-01"}],
+    "risk": "low",
+    "terminal_state": "RESOLVED"
+  },
+  "noise": ["UpstreamFromDBTimeouts ×6", "QueueBacklog ×2"]
+}

@@ -1,0 +1,48 @@
+[project]
+name = "alert-agent"
+version = "0.1.0"
+description = "AIOps 告警处置 Agent：去重聚类 → 诊断 → 方案 → 审批 → 执行 → 验证 → 复盘"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "sqlalchemy[asyncio]>=2.0.36",
+    "asyncpg>=0.30",
+    "alembic>=1.14",
+    "structlog>=24.4",
+    "httpx>=0.28",
+    "redis>=5.2",
+    "arq>=0.26",
+    "numpy>=2.1",
+    "jsonschema>=4.23",
+    "pgvector>=0.3",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "pytest-html>=4.1",
+    "locust>=2.32",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*", "mock*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests", "eval"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"

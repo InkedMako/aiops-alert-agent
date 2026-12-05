@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+report/
+*.egg-info/
+.env
+_env-backup/
+jieba.cache
+# 测试/调试产物，不进仓库
+pytest-junit.xml
+tmp.xml
+*.log
+# 本地覆盖率/渲染产物
+.coverage
+htmlcov/
+coverage.xml

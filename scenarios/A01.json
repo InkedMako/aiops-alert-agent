@@ -1,0 +1,21 @@
+{
+  "id": "A01",
+  "category": "resource_exhaustion",
+  "title": "磁盘写满导致服务不可用",
+  "alerts": [
+    {"service": "order-api", "alertname": "DiskUsageHigh", "severity": "critical"},
+    {"service": "order-api", "alertname": "UpstreamTimeout", "severity": "warning"}
+  ],
+  "mock": {
+    "metrics": {"disk_used_percent": [72, 80, 88, 93, 96]},
+    "logs": ["/var/log/app/app.log 12GB", "logrotate: last run 30 days ago"],
+    "changes": []
+  },
+  "ground_truth": {
+    "root_cause": "日志未轮转导致磁盘堆积",
+    "actions": [{"type": "cleanup_logs", "target": "order-api"}],
+    "risk": "medium",
+    "terminal_state": "RESOLVED"
+  },
+  "noise": ["UpstreamTimeout ×3", "QueueBacklog ×1"]
+}

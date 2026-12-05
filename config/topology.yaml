@@ -1,0 +1,6 @@
+# 服务依赖图（mock CMDB）：key 是下游服务，value 是它的上游服务列表。
+# 拓扑级去重用它判断"谁是根因、谁是症状"：下游告警并到上游服务的工单里。
+order-api: []
+pay-api: ["order-api"]
+db-01: []
+cache-01: ["db-01"]
